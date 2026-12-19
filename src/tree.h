@@ -50,6 +50,7 @@
 #include <memory>
 #include <vector>
 #include <iterator>
+#include <limits>
 #include <list>
 #include <tuple>
 #include <utility>
@@ -1093,13 +1094,14 @@ protected:
 
 	TreeNode& operator=(TreeNode&& other)
 	{
-		this->m_count(std::move(other.m_count));
-		this->m_value(std::move(other.m_value));
-		this->m_parent(std::move(other.m_parent));
-		this->m_children(std::move(other.m_children));
+		this->m_count = std::move(other.m_count);
+		this->m_value = std::move(other.m_value);
+		this->m_parent = std::move(other.m_parent);
+		this->m_children = std::move(other.m_children);
 #ifdef tree_h__TEST_TREE
 		std::cout << "    TreeNode::move assignment" << std::endl;
 #endif // tree_h__TEST_TREE
+		return *this;
 	}
 
 	/// factory for creating unique pointers to tree nodes. This is required because of the private
